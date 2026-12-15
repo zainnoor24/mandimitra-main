@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MandiMitra | Your Stall. Your Space. Your Mandi.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand-logo" onclick="navigateTo('home')">
+        <div class="logo-icon">🧺</div>
+        <div>
+          <span class="logo-title">Mandi<span class="accent-text">Mitra</span></span>
+          <span class="logo-badge" data-i18n="tagline">Your Stall. Your Space. Your Mandi.</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Accessibility / TTS toggle -->
+        <button id="ttsToggleBtn" class="control-btn voice-btn" title="Voice Assistance"
+          onclick="toggleVoiceAssistance()">
+          <span class="icon">🔊</span>
+          <span class="btn-label" data-i18n="voiceGuide">Voice Guide: OFF</span>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="lang-selector-wrapper">
+          <label for="langSelect" class="sr-only">Language</label>
+          <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+            <option value="en">English (EN)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+
+        <!-- Auth Navigation Buttons -->
+        <div id="authNavButtons" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openLoginModal()" data-i18n="login">Login</button>
+          <button class="btn btn-primary" onclick="openRegisterModal()" data-i18n="register">Register</button>
+        </div>
+
+        <!-- User Profile Pill (Visible when logged in) -->
+        <div id="userProfilePill" class="user-pill hidden">
+          <span id="userAvatar" class="avatar-circle">V</span>
+          <span id="navUserName" class="user-name">Vendor</span>
+          <button class="btn-sm btn-outline" onclick="handleLogout()" data-i18n="logout">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main View Containers -->
+  <main id="appContent">
+    <!-- VIEW: HOME / LANDING PAGE -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="location-badge">
+              <span class="pin-icon">📍</span>
+              <span data-i18n="heroLocationBadge">Live at Mir Alam Mandi, Hyderabad</span>
+            </div>
+            <h1 class="hero-heading" data-i18n="heroHeadline">Don't wait in line for a stall. Book your space in
+              advance.</h1>
+            <p class="hero-subtext" data-i18n="heroSubheadline">Designed specifically for local vegetable vendors,
+              farmers, and daily traders. Reserve your preferred stall in under 60 seconds with simple UPI or cash
+              recording.</p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large pulse-glow" onclick="navigateTo('booking')"
+                data-i18n="bookYourStall">
+                <span>🥕</span> <span data-i18n="bookStallNow">Book Your Stall Now</span>
+              </button>
+              <button class="btn btn-secondary btn-large" onclick="openRegisterModal()" data-i18n="newVendorRegister">
+                <span>📝</span> <span data-i18n="newVendorRegister">New Vendor Register</span>
+              </button>
+            </div>
+
+            <div class="hero-trust-metrics">
+              <div class="trust-item">
+                <span class="trust-num">100%</span>
+                <span class="trust-label" data-i18n="guaranteedSpot">Guaranteed Allocation</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-num">₹0</span>
+                <span class="trust-label" data-i18n="zeroCommission">Hidden Platform Fee</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-num">3 Langs</span>
+                <span class="trust-label" data-i18n="supportedLangs">Telugu, Hindi & English</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-preview">
+            <div class="mandi-snapshot-card">
+              <div class="card-header-styled">
+                <span class="chip chip-live">● LIVE TODAY</span>
+                <span class="mandi-name">Mir Alam Mandi (Pathar Gatti)</span>
+              </div>
+              <div class="live-stats-mini">
+                <div class="stat-mini">
+                  <span class="stat-val text-green" id="heroAvailableStalls">28</span>
+                  <span class="stat-desc" data-i18n="availableNow">Stalls Free</span>
+                </div>
+                <div class="stat-mini">
+                  <span class="stat-val text-orange" id="heroReservedStalls">6</span>
+                  <span class="stat-desc" data-i18n="reservedNow">Reserved</span>
+                </div>
+                <div class="stat-mini">
+                  <span class="stat-val text-red" id="heroOccupiedStalls">26</span>
+                  <span class="stat-desc" data-i18n="occupiedNow">Occupied</span>
+                </div>
+              </div>
+              <div class="preview-mini-grid">
+                <div class="mini-grid-sample available">S-01</div>
+                <div class="mini-grid-sample occupied">S-02</div>
+                <div class="mini-grid-sample available">S-03</div>
+                <div class="mini-grid-sample reserved">S-04</div>
+                <div class="mini-grid-sample available">S-05</div>
+                <div class="mini-grid-sample occupied">S-06</div>
+              </div>
+              <button class="btn btn-full btn-outline mt-3" onclick="navigateTo('booking')" data-i18n="viewFullMap">View
+                Full Stall Layout →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <section class="section py-6 bg-warm">
+        <div class="container">
+          <div class="section-title text-center">
+            <h2 data-i18n="howItWorksTitle">How MandiMitra Works</h2>
+            <p data-i18n="howItWorksSub">4 effortless steps to guarantee your market spot before leaving home</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-icon">📱</div>
+              <h3 data-i18n="step1Title">Quick Mobile Login</h3>
+              <p data-i18n="step1Desc">Sign in with your mobile number. No complex email addresses or passwords needed.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-icon">🗺️</div>
+              <h3 data-i18n="step2Title">Choose Your Stall</h3>
+              <p data-i18n="step2Desc">Pick green spots on the visual map. See stall sizes, shed shade, and price
+                upfront.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-icon">⚡</div>
+              <h3 data-i18n="step3Title">Pay via UPI or Cash</h3>
+              <p data-i18n="step3Desc">Scan the instant QR code via PhonePe/GPay or choose cash payment recorded at
+                mandi gate.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">4</div>
+              <div class="step-icon">🎉</div>
+              <h3 data-i18n="step4Title">Walk in with Dignity</h3>
+              <p data-i18n="step4Desc">Show your digital pass on SMS/screen. Your spot is reserved without morning
+                fights.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Local Vendors Love Us -->
+      <section class="section py-6">
+        <div class="container">
+          <div class="section-title text-center">
+            <h2 data-i18n="vendorBenefitsTitle">Solving Real Field Challenges</h2>
+            <p data-i18n="vendorBenefitsSub">Surveyed and co-designed with vegetable farmers at Mir Alam Mandi</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon bg-yellow-soft">⏰</div>
+              <h3 data-i18n="benefit1Title">No More 3:00 AM Rush</h3>
+              <p data-i18n="benefit1Desc">Stop losing sleep rushing to the mandi in pitch dark just to claim a decent
+                selling spot.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon bg-green-soft">🗣️</div>
+              <h3 data-i18n="benefit2Title">Full Telugu & Hindi Voice</h3>
+              <p data-i18n="benefit2Desc">Every button can speak to you aloud. Simple layouts built for everyone
+                regardless of literacy.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon bg-orange-soft">💳</div>
+              <h3 data-i18n="benefit3Title">Zero Payment Hassles</h3>
+              <p data-i18n="benefit3Desc">Integrated UPI demo plus cash receipt ledger. No customer arguments over exact
+                change.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon bg-emerald-soft">🛡️</div>
+              <h3 data-i18n="benefit4Title">Protected Daily Space</h3>
+              <p data-i18n="benefit4Desc">Your allocated stall is locked. Admin oversight prevents duplicate occupation
+                and disputes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="section py-6 bg-warm">
+        <div class="container max-w-750">
+          <div class="section-title text-center">
+            <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+            <p data-i18n="faqSub">Common questions answered for farmers & mandi vendors</p>
+          </div>
+
+          <div class="faq-accordion">
+            <details class="faq-item">
+              <summary data-i18n="faq1Q">What happens if I don't have a smartphone?</summary>
+              <p data-i18n="faq1A">You can register once with the Mandi Seva Kendra desk at the entrance. The market
+                supervisor will issue an instant printed ticket and record your cash payment.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2Q">How long is a stall held while making a payment?</summary>
+              <p data-i18n="faq2A">When you select an available stall, it is locked in orange status for 5 minutes. If
+                payment isn't completed, it automatically unlocks for other vendors.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3Q">Can I cancel my stall if my produce truck is delayed?</summary>
+              <p data-i18n="faq3A">Yes, cancellations made up to 2 hours before mandi trading hours receive a full 100%
+                refund or next-day credit.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support & Helpdesk Section -->
+      <section class="section py-5 support-banner">
+        <div class="container text-center">
+          <h3 data-i18n="needHelpHeading">Need help booking your stall?</h3>
+          <p data-i18n="needHelpText">Call the Mir Alam Mandi Helpdesk or visit Counter #1 near the Main Gate.</p>
+          <div class="support-links">
+            <a href="tel:1800123456" class="btn btn-outline-white">📞 1800-123-MANDI (Toll Free)</a>
+            <button class="btn btn-secondary" onclick="openLoginModal('admin')">🔑 Admin & Supervisor Login</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW: STALL BOOKING & INTERACTIVE MANDI MAP -->
+    <section id="view-booking" class="page-view">
+      <div class="container py-4">
+        <!-- Breadcrumb / Header -->
+        <div class="booking-view-header">
+          <div>
+            <button class="btn-link" onclick="navigateTo('home')">← <span data-i18n="backToHome">Back to
+                Home</span></button>
+            <h2 class="view-title" data-i18n="reserveStallHeader">Select & Reserve Your Mandi Stall</h2>
+            <p class="view-subtitle" data-i18n="reserveStallSub">Mir Alam Mandi, Pathar Gatti — Live Real-Time
+              Availability</p>
+          </div>
+          <div class="quick-view-actions">
+            <span class="live-clock" id="liveClock">10:00 AM</span>
+            <button class="btn btn-outline btn-sm" onclick="renderStallsGrid()" title="Refresh Stall Grid">🔄
+              Refresh</button>
+          </div>
+        </div>
+
+        <!-- Legend & Filter Bar -->
+        <div class="mandi-toolbar">
+          <div class="status-legend">
+            <span class="legend-badge legend-green">
+              <span class="dot green-dot"></span> <span data-i18n="statusAvailable">Available (Green)</span>
+            </span>
+            <span class="legend-badge legend-orange">
+              <span class="dot orange-dot"></span> <span data-i18n="statusReserved">Reserved (Orange - 5m)</span>
+            </span>
+            <span class="legend-badge legend-red">
+              <span class="dot red-dot"></span> <span data-i18n="statusOccupied">Occupied (Red)</span>
+            </span>
+          </div>
+
+          <div class="zone-filters">
+            <label class="filter-label" data-i18n="filterZone">Filter Zone:</label>
+            <button class="filter-chip active" onclick="filterStalls('ALL', this)">All Zones</button>
+            <button class="filter-chip" onclick="filterStalls('VEG', this)">Shed A (Veggies)</button>
+            <button class="filter-chip" onclick="filterStalls('FRUIT', this)">Shed B (Fruits)</button>
+            <button class="filter-chip" onclick="filterStalls('LEAFY', this)">Shed C (Greens)</button>
+          </div>
+        </div>
+
+        <!-- Main Interactive Layout Grid -->
+        <div class="mandi-layout-container">
+          <div class="mandi-landmarks">
+            <div class="landmark-gate gate-north">🚪 NORTH ENTRY (Pathar Gatti Road)</div>
+            <div class="mandi-shed-area">
+              <div id="stallsGrid" class="stalls-grid">
+                <!-- Stalls dynamically injected by app.js -->
+              </div>
+            </div>
+            <div class="landmark-gate gate-south">🚛 SOUTH UNLOADING DOCK (Farmer Produce Entry)</div>
+          </div>
+
+          <!-- Stall Selection Detail Sidebar (Sticky) -->
+          <div class="stall-details-sidebar">
+            <div id="sidebarEmptyState" class="sidebar-placeholder">
+              <div class="placeholder-icon">👆</div>
+              <h4 data-i18n="selectStallPrompt">Select an Available Stall</h4>
+              <p data-i18n="selectStallPromptSub">Tap any green stall on the map to inspect its size, shade cover, daily
+                rent and reserve it.</p>
+            </div>
+
+            <div id="sidebarActiveState" class="sidebar-active hidden">
+              <div class="sidebar-card">
+                <div class="stall-badge-row">
+                  <span id="detailStallId" class="stall-number-tag">S-01</span>
+                  <span id="detailStallStatus" class="status-pill status-available">Available</span>
+                </div>
+
+                <h3 id="detailZoneName" class="stall-title-lg">Shed A - Main Vegetable Line</h3>
+                <div class="stall-specs">
+                  <div class="spec-row">
+                    <span class="spec-key" data-i18n="stallSize">Stall Dimensions:</span>
+                    <strong id="detailStallSize" class="spec-val">8 x 8 ft</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key" data-i18n="stallShelter">Cover / Shelter:</span>
+                    <strong id="detailStallShelter" class="spec-val">Tin Roof Shade</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key" data-i18n="suitableFor">Best Suited For:</span>
+                    <strong id="detailStallCategory" class="spec-val">Tomatoes, Onions, Potatoes</strong>
+                  </div>
+                  <div class="spec-row highlight-price">
+                    <span class="spec-key" data-i18n="dailyRent">Daily Mandi Fee:</span>
+                    <strong id="detailStallPrice" class="spec-val price-val">₹120 / day</strong>
+                  </div>
+                </div>
+
+                <div class="reservation-timer-banner hidden" id="reservationTimerBox">
+                  <span class="timer-icon">⏳</span>
+                  <span>Holding for you: <strong id="timerCountdown">05:00</strong></span>
+                </div>
+
+                <div class="sidebar-qr-box">
+                  <img src="assets/upi-qr.png" alt="UPI QR Code - szainnoor4@okicici" class="sidebar-qr-img">
+                  <span class="upi-id-tag">UPI ID: szainnoor4@okicici</span>
+                  <div class="payment-screenshot-note">
+                    <span data-i18n="payAndShareNotice">Do the payment here and share the screenshot on this number:</span>
+                    <a href="tel:8688523103" class="pay-share-number">8688523103</a>
+                  </div>
+                </div>
+
+                <div class="sidebar-btn-group">
+                  <button id="btnProceedBooking" class="btn btn-primary btn-full btn-large"
+                    onclick="initiateStallBooking()">
+                    <span data-i18n="proceedToBook">Proceed to Book Stall</span> →
+                  </button>
+                  <button class="btn btn-outline btn-full mt-2" onclick="clearSelectedStall()"
+                    data-i18n="cancelSelection">Clear Selection</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: VENDOR DASHBOARD -->
+    <section id="view-vendor-dashboard" class="page-view">
+      <div class="container py-4">
+        <!-- Vendor Profile Header -->
+        <div class="dashboard-banner">
+          <div class="vendor-info-box">
+            <div class="vendor-avatar" id="dashVendorAvatar">KV</div>
+            <div>
+              <div class="welcome-tag" data-i18n="welcomeVendor">Welcome Back, Partner!</div>
+              <h2 id="dashVendorName" class="vendor-fullname">K. Venkatesh</h2>
+              <p class="vendor-phone-badge">📞 <span id="dashVendorPhone">+91 98765 43210</span> | <span
+                  id="dashVendorCat" class="cat-pill">Vegetable Farmer</span></p>
+            </div>
+          </div>
+          <div class="vendor-action-right">
+            <button class="btn btn-primary" onclick="navigateTo('booking')">➕ <span data-i18n="bookAnotherStall">Book
+                Another Stall</span></button>
+          </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div class="vendor-dash-grid">
+          <!-- Active Current Reservation -->
+          <div class="dash-card">
+            <div class="card-head">
+              <h3 data-i18n="todaysActivePass">Today's Active Gate Pass</h3>
+              <span class="chip chip-verified" id="passStatusChip">● CONFIRMED</span>
+            </div>
+            <div id="activePassContent" class="active-pass-body">
+              <!-- Dynamically populated if active booking exists -->
+              <div class="digital-gate-ticket">
+                <div class="ticket-header">
+                  <span class="mandi-title">MIR ALAM MANDI ENTRY PASS</span>
+                  <span id="ticketBookingRef" class="ref-code">MM-92817</span>
+                </div>
+                <div class="ticket-details">
+                  <div class="ticket-col">
+                    <span class="ticket-label" data-i18n="allocatedStall">Allocated Stall</span>
+                    <span id="ticketStallId" class="ticket-val-highlight">S-05</span>
+                  </div>
+                  <div class="ticket-col">
+                    <span class="ticket-label" data-i18n="bookingDate">Date Valid</span>
+                    <span id="ticketDate" class="ticket-val">Today</span>
+                  </div>
+                  <div class="ticket-col">
+                    <span class="ticket-label" data-i18n="paymentMode">Payment Status</span>
+                    <span id="ticketPayStatus" class="ticket-badge-paid">PAID (UPI)</span>
+                  </div>
+                </div>
+                <div class="ticket-qr-area">
+                  <div class="dummy-qr">
+                    <div class="qr-pattern"></div>
+                    <span class="qr-sub">Scan at Mandi Gate</span>
+                  </div>
+                  <div class="ticket-instructions">
+                    <p data-i18n="ticketGuideline">Show this gate pass to the Mandi supervisor between 4:00 AM and 6:00
+                      AM for direct unloading.</p>
+                    <button class="btn-sm btn-outline-danger mt-2" onclick="cancelCurrentBooking()"
+                      data-i18n="cancelBookingBtn">Cancel Booking</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="noActivePassContent" class="no-booking-box hidden">
+              <p data-i18n="noActivePassMsg">You have no active stall booked for today.</p>
+              <button class="btn btn-secondary mt-2" onclick="navigateTo('booking')" data-i18n="bookNowBtn">Book for
+                Tomorrow →</button>
+            </div>
+          </div>
+
+          <!-- Past Bookings History -->
+          <div class="dash-card">
+            <div class="card-head">
+              <h3 data-i18n="bookingHistoryTitle">Booking History & Receipts</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colRef">Pass #</th>
+                    <th data-i18n="colStall">Stall</th>
+                    <th data-i18n="colDate">Date</th>
+                    <th data-i18n="colAmount">Amount</th>
+                    <th data-i18n="colStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="vendorHistoryTableBody">
+                  <!-- Injected by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ADMIN DASHBOARD -->
+    <section id="view-admin-dashboard" class="page-view">
+      <div class="container py-4">
+        <div class="admin-top-bar">
+          <div>
+            <div class="admin-badge">MANDI SUPERVISOR PORTAL</div>
+            <h2 class="view-title" data-i18n="adminPanelTitle">Mir Alam Mandi Operations Dashboard</h2>
+            <p class="view-subtitle" data-i18n="adminPanelSub">Stall inventory management, cash payments recording, and
+              vendor allocation control.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="openAddStallModal()">➕ <span data-i18n="addNewStallBtn">Add New
+                Stall</span></button>
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card bg-card-cream">
+            <span class="metric-label" data-i18n="metricTotalStalls">Total Stalls</span>
+            <div class="metric-val" id="metricTotalStalls">60</div>
+            <span class="metric-note">Under Sheds A, B, C</span>
+          </div>
+          <div class="metric-card bg-card-green">
+            <span class="metric-label" data-i18n="metricAvailable">Available Stalls</span>
+            <div class="metric-val text-green" id="metricAvailableStalls">28</div>
+            <span class="metric-note">Open for advance booking</span>
+          </div>
+          <div class="metric-card bg-card-orange">
+            <span class="metric-label" data-i18n="metricReserved">Temporarily Held</span>
+            <div class="metric-val text-orange" id="metricReservedStalls">6</div>
+            <span class="metric-note">Pending payment confirmation</span>
+          </div>
+          <div class="metric-card bg-card-red">
+            <span class="metric-label" data-i18n="metricOccupied">Occupied / Confirmed</span>
+            <div class="metric-val text-red" id="metricOccupiedStalls">26</div>
+            <span class="metric-note">Fully locked</span>
+          </div>
+          <div class="metric-card bg-card-emerald">
+            <span class="metric-label" data-i18n="metricRevenue">Today's Revenue</span>
+            <div class="metric-val text-emerald" id="metricTotalRevenue">₹3,420</div>
+            <span class="metric-note" id="metricPaymentSplit">UPI: ₹2,100 | Cash: ₹1,320</span>
+          </div>
+        </div>
+
+        <!-- Operations Tabs -->
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('stalls', this)" data-i18n="tabStallInventory">Stall
+            Inventory & Control</button>
+          <button class="tab-btn" onclick="switchAdminTab('reservations', this)" data-i18n="tabActiveBookings">Live
+            Reservations & Gate Entry</button>
+          <button class="tab-btn" onclick="switchAdminTab('vendors', this)" data-i18n="tabRegisteredVendors">Registered
+            Vendors Directory</button>
+        </div>
+
+        <!-- Tab 1: Stall Inventory -->
+        <div id="adminTab-stalls" class="admin-tab-pane active">
+          <div class="admin-table-actions">
+            <input type="text" id="stallSearchInput" class="search-input"
+              placeholder="Search stall by number (e.g. S-04)..." onkeyup="searchStallsTable()">
+          </div>
+          <div class="table-responsive">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Stall #</th>
+                  <th>Zone / Shed</th>
+                  <th>Dimensions</th>
+                  <th>Price / Day</th>
+                  <th>Current Status</th>
+                  <th>Current Occupant</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminStallsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Reservations & Gate Entry -->
+        <div id="adminTab-reservations" class="admin-tab-pane">
+          <div class="admin-table-actions">
+            <button class="btn btn-secondary btn-sm" onclick="openCashPaymentModal()">💵 Record Offline Cash
+              Payment</button>
+          </div>
+          <div class="table-responsive">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Pass ID</th>
+                  <th>Vendor Name</th>
+                  <th>Mobile</th>
+                  <th>Stall #</th>
+                  <th>Fee</th>
+                  <th>Payment Mode</th>
+                  <th>Gate Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminReservationsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Registered Vendors -->
+        <div id="adminTab-vendors" class="admin-tab-pane">
+          <div class="table-responsive">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Vendor ID</th>
+                  <th>Vendor Name</th>
+                  <th>Mobile</th>
+                  <th>Produce Category</th>
+                  <th>Preferred Mandi</th>
+                  <th>Registration Date</th>
+                  <th>Total Bookings</th>
+                </tr>
+              </thead>
+              <tbody id="adminVendorsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- AUTH: LOGIN MODAL -->
+  <div id="modalLogin" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="loginHeading">Vendor Sign In</h3>
+        <button class="close-btn" onclick="closeModal('modalLogin')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="login-tabs">
+          <button id="loginTabVendor" class="tab-chip active" onclick="switchLoginRole('vendor')"
+            data-i18n="roleVendor">Vendor / Farmer</button>
+          <button id="loginTabAdmin" class="tab-chip" onclick="switchLoginRole('admin')" data-i18n="roleAdmin">Mandi
+            Supervisor (Admin)</button>
+        </div>
+
+        <!-- Vendor Login Form -->
+        <form id="formVendorLogin" onsubmit="handleVendorLogin(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="mobileNumberLabel">10-Digit Mobile Number</label>
+            <div class="input-with-prefix">
+              <span class="prefix">+91</span>
+              <input type="tel" id="loginMobile" class="form-input large-input" placeholder="9876543210"
+                pattern="[0-9]{10}" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-large" data-i18n="sendOtpBtn">Send Instant
+            OTP</button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="formAdminLogin" class="hidden" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="adminUsername">Supervisor ID</label>
+            <input type="text" id="adminUser" class="form-input" value="admin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="adminPassword">Security Pin / Password</label>
+            <input type="password" id="adminPass" class="form-input" value="mandi123" required>
+            <small class="form-hint">Demo Password: mandi123</small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-large" data-i18n="loginAdminBtn">Access Admin
+            Portal</button>
+        </form>
+
+        <div id="otpSection" class="otp-verification-box hidden">
+          <p class="otp-sub" data-i18n="otpSentNotice">Enter the 4-digit code sent via SMS:</p>
+          <div class="otp-input-group">
+            <input type="text" maxlength="1" class="otp-digit" autofocus>
+            <input type="text" maxlength="1" class="otp-digit">
+            <input type="text" maxlength="1" class="otp-digit">
+            <input type="text" maxlength="1" class="otp-digit">
+          </div>
+          <small class="form-hint" data-i18n="otpAnyCodeHint">(Demo: Enter any 4 digits to proceed)</small>
+          <button class="btn btn-primary btn-full mt-3" onclick="verifyOtpAndLogin()" data-i18n="verifyLoginBtn">Verify
+            & Enter</button>
+        </div>
+
+        <div class="modal-footer-text">
+          <span data-i18n="newVendorPrompt">New to MandiMitra?</span>
+          <a href="javascript:void(0)" onclick="closeModal('modalLogin'); openRegisterModal();"
+            data-i18n="registerLink">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH: REGISTRATION MODAL -->
+  <div id="modalRegister" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="regHeading">Vendor Registration</h3>
+        <button class="close-btn" onclick="closeModal('modalRegister')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="formRegister" onsubmit="handleVendorRegistration(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="regFullName">Full Name / వ్యాపారి పేరు</label>
+            <input type="text" id="regName" class="form-input large-input" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="regMobile">Mobile Phone Number</label>
+            <div class="input-with-prefix">
+              <span class="prefix">+91</span>
+              <input type="tel" id="regPhone" class="form-input large-input" placeholder="9876543210"
+                pattern="[0-9]{10}" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="regCategory">Produce / Business Category</label>
+            <select id="regCategory" class="form-select large-input" required>
+              <option value="Vegetables" data-i18n="catVeg">Fresh Vegetables (టమోటా, ఉల్లిపాయలు, బంగాళాదుంపలు)</option>
+              <option value="Leafy Greens" data-i18n="catGreens">Leafy Greens & Herbs (కొత్తిమీర, పాలకూర)</option>
+              <option value="Fruits" data-i18n="catFruits">Seasonal Fruits (పండ్లు)</option>
+              <option value="Flowers" data-i18n="catFlowers">Flowers (పూలు)</option>
+              <option value="Spices & Chillies" data-i18n="catSpices">Green Chillies & Ginger / Spices</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="regMandi">Designated Mandi Location</label>
+            <select id="regMandi" class="form-select large-input">
+              <option value="Mir Alam Mandi, Hyderabad">Mir Alam Mandi (Pathar Gatti, Hyderabad)</option>
+              <option value="Bowenpally Mandi, Hyderabad">Bowenpally Agricultural Market</option>
+              <option value="Gudimalkapur Mandi, Hyderabad">Gudimalkapur Vegetable Market</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-large" data-i18n="completeRegBtn">Register Vendor
+            Account</button>
+        </form>
+
+        <div class="modal-footer-text">
+          <span data-i18n="alreadyRegistered">Already registered?</span>
+          <a href="javascript:void(0)" onclick="closeModal('modalRegister'); openLoginModal();"
+            data-i18n="loginHere">Log in directly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING: PAYMENT WORKFLOW MODAL -->
+  <div id="modalPayment" class="modal-overlay hidden">
+    <div class="modal-card modal-payment-card">
+      <div class="modal-header">
+        <h3 data-i18n="payModalTitle">Confirm Stall Booking & Payment</h3>
+        <button class="close-btn" onclick="closeModal('modalPayment')">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Booking summary snippet -->
+        <div class="payment-order-summary">
+          <div class="summary-line">
+            <span data-i18n="selectedStallLabel">Stall Selected:</span>
+            <strong id="payStallId" class="badge-accent">S-05</strong>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="mandiLocationLabel">Mandi:</span>
+            <span>Mir Alam Mandi (Pathar Gatti)</span>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="bookingDurationLabel">Reservation For:</span>
+            <span>Tomorrow (Full Day Trading: 4:00 AM - 1:00 PM)</span>
+          </div>
+          <div class="summary-line line-total">
+            <span data-i18n="totalPayableLabel">Daily Mandi Fee:</span>
+            <span id="payAmount" class="total-price">₹120</span>
+          </div>
+        </div>
+
+        <!-- Payment Mode Selection -->
+        <div class="payment-tabs-mode">
+          <label class="pay-option selected" onclick="selectPaymentMode('UPI', this)">
+            <input type="radio" name="payMode" value="UPI" checked>
+            <span class="pay-icon">📱</span>
+            <div>
+              <strong>UPI / Instant QR</strong>
+              <small>PhonePe, Google Pay, Paytm</small>
+            </div>
+          </label>
+          <label class="pay-option" onclick="selectPaymentMode('CASH', this)">
+            <input type="radio" name="payMode" value="CASH">
+            <span class="pay-icon">💵</span>
+            <div>
+              <strong>Pay Cash at Gate</strong>
+              <small>Supervisor records cash receipt</small>
+            </div>
+          </label>
+        </div>
+
+        <!-- UPI Interactive Screen -->
+        <div id="upiPaymentBox" class="upi-box">
+          <p class="upi-instruct" data-i18n="upiScanHint">Scan this QR code using any UPI App to lock your stall:</p>
+          <div class="qr-render-box">
+            <img src="assets/upi-qr.png" alt="UPI QR Code - szainnoor4@okicici" class="qr-demo-img">
+            <span class="upi-id-tag">UPI ID: szainnoor4@okicici</span>
+          </div>
+          <div class="payment-screenshot-note mb-2">
+            <span data-i18n="payAndShareNotice">Do the payment here and share the screenshot on this number:</span>
+            <a href="tel:8688523103" class="pay-share-number">8688523103</a>
+          </div>
+          <div class="demo-tag" data-i18n="demoPaymentNotice">⚠️ SIMULATION MODE: Click button below to simulate
+            verified UPI approval</div>
+          <button class="btn btn-primary btn-full btn-large mt-3" onclick="confirmPaymentAndFinalize('UPI')"
+            data-i18n="simulateUpiSuccess">
+            ✓ Simulate UPI Payment Success
+          </button>
+        </div>
+
+        <!-- Cash Screen -->
+        <div id="cashPaymentBox" class="cash-box hidden">
+          <div class="info-alert">
+            <span class="info-icon">ℹ️</span>
+            <p data-i18n="cashAlertText">Your stall will be held on provisional status. Please pay exact cash of ₹<span
+                id="cashAmountSpan">120</span> to the supervisor counter at Gate 1 before 5:00 AM.</p>
+          </div>
+          <button class="btn btn-secondary btn-full btn-large mt-3" onclick="confirmPaymentAndFinalize('CASH')"
+            data-i18n="confirmCashReservation">
+            ✓ Reserve with Cash at Gate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING CONFIRMATION POPUP MODAL -->
+  <div id="modalSuccess" class="modal-overlay hidden">
+    <div class="modal-card modal-success-card">
+      <div class="success-icon-badge">🎉</div>
+      <h2 data-i18n="bookingSuccessTitle">Stall Reserved Successfully!</h2>
+      <p class="success-sub" data-i18n="bookingSuccessSub">Your space is secured at Mir Alam Mandi. No morning
+        arguments.</p>
+
+      <div class="receipt-card">
+        <div class="receipt-row">
+          <span>Stall Number:</span>
+          <strong id="successStallId">S-05</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Vendor Name:</span>
+          <strong id="successVendorName">K. Venkatesh</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Status:</span>
+          <span id="successPayStatus" class="chip chip-verified">PAID (UPI)</span>
+        </div>
+        <div class="receipt-row">
+          <span>Pass Reference:</span>
+          <code id="successBookingRef">MM-2026-9281</code>
+        </div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button class="btn btn-outline" onclick="closeModal('modalSuccess'); navigateTo('home')"
+          data-i18n="goHomeBtn">Go to Home</button>
+        <button class="btn btn-primary" onclick="closeModal('modalSuccess'); navigateTo('vendor-dashboard')"
+          data-i18n="viewDigitalPassBtn">View My Gate Pass →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN: ADD STALL MODAL -->
+  <div id="modalAddStall" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="addStallHeading">Add New Mandi Stall</h3>
+        <button class="close-btn" onclick="closeModal('modalAddStall')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="formAddStall" onsubmit="handleAdminAddStall(event)">
+          <div class="form-group">
+            <label class="form-label">Stall Number / Code</label>
+            <input type="text" id="newStallId" class="form-input" placeholder="e.g. S-61" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Zone / Shed Designation</label>
+            <select id="newStallZone" class="form-select" required>
+              <option value="VEG">Shed A - Vegetable Section</option>
+              <option value="FRUIT">Shed B - Fruit Line</option>
+              <option value="LEAFY">Shed C - Leafy Greens & Herbs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dimensions</label>
+            <input type="text" id="newStallSize" class="form-input" value="8 x 8 ft" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daily Rent (₹)</label>
+            <input type="number" id="newStallPrice" class="form-input" value="120" min="50" max="500" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-large">Create Stall</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN: CASH PAYMENT RECORDING MODAL -->
+  <div id="modalAdminCash" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Record Offline Cash Payment</h3>
+        <button class="close-btn" onclick="closeModal('modalAdminCash')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="formAdminCash" onsubmit="handleAdminCashReceipt(event)">
+          <div class="form-group">
+            <label class="form-label">Select Pending Reservation</label>
+            <select id="adminPendingResSelect" class="form-select" required>
+              <!-- Injected dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cash Amount Received (₹)</label>
+            <input type="number" id="adminCashAmount" class="form-input" value="120" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Supervisor Remarks / Cash Drawer ID</label>
+            <input type="text" id="adminCashNotes" class="form-input" value="Collected at Gate #1 by Officer">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-large">Record Cash & Issue Receipt</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">🧺 MandiMitra</div>
+        <p data-i18n="footerTagline">Empowering local vegetable sellers and agricultural producers through dignified,
+          transparent, advance stall reservations.</p>
+        <p class="footer-credit">Developed for Socio-Spark Design Thinking Ideathon | Mir Alam Mandi Project</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="navigateTo('home')" data-i18n="navHome">Home</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('booking')" data-i18n="navBookStall">Book Stall</a></li>
+          <li><a href="javascript:void(0)" onclick="openLoginModal('vendor')" data-i18n="navVendorPortal">Vendor
+              Portal</a></li>
+          <li><a href="javascript:void(0)" onclick="openLoginModal('admin')" data-i18n="navAdminPortal">Supervisor
+              Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4 data-i18n="marketLocationTitle">Mir Alam Mandi Location</h4>
+        <p>25, Mir Alam Mandi Rd, Pathar Gatti, Hyderabad, Telangana 500002</p>
+        <p>📍 Coordinates: Lat 17.3652° N, Long 78.4786° E</p>
+        <p>Toll-Free Helpline: <strong>1800-123-MANDI</strong></p>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <p>© 2026 MandiMitra Platform. Designed for Indian Agricultural Markets.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
