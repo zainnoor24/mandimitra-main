@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MandiMitra helps farmers and market vendors discover and reserve mandi stalls with multilingual guidance.">
+  <meta name="theme-color" content="#123d2b">
   <title>MandiMitra | Your Stall. Your Space. Your Mandi.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,6 +352,25 @@
                   </div>
                 </div>
 
+                <div class="rental-plan-panel">
+                  <div class="rental-plan-heading">
+                    <strong>Choose your stall rental plan</strong>
+                    <span class="rental-demo-tag">LONG-TERM ALLOCATION</span>
+                  </div>
+                  <label class="rental-select-label" for="rentalPlanSelect">Rental duration</label>
+                  <select id="rentalPlanSelect" class="rental-plan-select" onchange="updateRentalEstimate()">
+                    <option value="1" selected>1 Month · Stall rate/day</option>
+                    <option value="6">6 Months · Discounted stall rate/day (Save more)</option>
+                    <option value="12">12 Months · Discounted stall rate/day (Best value)</option>
+                  </select>
+                  <div class="rental-estimate-box" aria-live="polite">
+                    <div><span>Daily rental rate</span><strong id="rentalDailyRate">Select a stall</strong></div>
+                    <div><span>Full contract value (advance)</span><strong id="rentalContractTotal">—</strong></div>
+                    <div><span id="rentalPayNowLabel">Full amount if paid in advance</span><strong id="rentalFirstPayment">—</strong></div>
+                  </div>
+                  <p class="rental-plan-note">Choose to pay the full contract amount in advance or pay the daily rent throughout the selected agreement period. This is a project demonstration; final allocation and rates require mandi authority approval.</p>
+                </div>
+
                 <div class="reservation-timer-banner hidden" id="reservationTimerBox">
                   <span class="timer-icon">⏳</span>
                   <span>Holding for you: <strong id="timerCountdown">05:00</strong></span>
@@ -398,6 +419,14 @@
                 Another Stall</span></button>
           </div>
         </div>
+
+        <section class="rental-dashboard-card" id="myRentalCard">
+          <div class="rental-dashboard-head">
+            <div><span class="rental-kicker">YOUR LONG-TERM SPACE</span><h3>My Assigned Stall</h3></div>
+            <span id="rentalStatusBadge" class="rental-status-badge">No active rental</span>
+          </div>
+          <div id="myRentalContent" class="my-rental-empty">You do not have a long-term stall allocation yet. Choose a rental plan to secure a stall for 1, 6, or 12 months.</div>
+        </section>
 
         <!-- Dashboard Content Grid -->
         <div class="vendor-dash-grid">
@@ -643,12 +672,12 @@
         <form id="formAdminLogin" class="hidden" onsubmit="handleAdminLogin(event)">
           <div class="form-group">
             <label class="form-label" data-i18n="adminUsername">Supervisor ID</label>
-            <input type="text" id="adminUser" class="form-input" value="admin" required>
+            <input type="text" id="adminUser" class="form-input" placeholder="Enter supervisor ID" required>
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="adminPassword">Security Pin / Password</label>
-            <input type="password" id="adminPass" class="form-input" value="mandi123" required>
-            <small class="form-hint">Demo Password: mandi123</small>
+            <input type="password" id="adminPass" class="form-input" placeholder="Enter supervisor password" required>
+            <small class="form-hint">Demo access: ID <strong>admin</strong> · Password <strong>mandi123</strong></small>
           </div>
           <button type="submit" class="btn btn-primary btn-full btn-large" data-i18n="loginAdminBtn">Access Admin
             Portal</button>
@@ -750,18 +779,39 @@
             <span data-i18n="mandiLocationLabel">Mandi:</span>
             <span>Mir Alam Mandi (Pathar Gatti)</span>
           </div>
-          <div class="summary-line">
-            <span data-i18n="bookingDurationLabel">Reservation For:</span>
-            <span>Tomorrow (Full Day Trading: 4:00 AM - 1:00 PM)</span>
-          </div>
+          <div class="summary-line"><span>Rental plan:</span><strong id="payRentalPlan">1 Month</strong></div>
+          <div class="summary-line"><span>Allocation period:</span><strong id="payRentalDates">30 days</strong></div>
+          <div class="summary-line"><span>Daily rental rate:</span><strong id="payDailyRate">₹120/day</strong></div>
+          <div class="summary-line"><span>Total contract value:</span><strong id="payContractTotal">₹3,600</strong></div>
           <div class="summary-line line-total">
-            <span data-i18n="totalPayableLabel">Daily Mandi Fee:</span>
-            <span id="payAmount" class="total-price">₹120</span>
+            <span id="payNowLabel">Pay now (full amount):</span>
+            <span id="payAmount" class="total-price">₹3,600</span>
           </div>
         </div>
 
+        <!-- Payment Frequency Selection -->
+        <div class="rental-plan-panel payment-frequency-panel">
+          <div class="rental-plan-heading">
+            <strong>Choose how you want to pay</strong>
+            <span class="rental-demo-tag">PAYMENT FREQUENCY</span>
+          </div>
+          <div class="payment-tabs-mode">
+            <label class="pay-option selected" onclick="selectPaymentFrequency('FULL', this)">
+              <input type="radio" name="paymentFrequency" value="FULL" checked>
+              <span class="pay-icon">💳</span>
+              <div><strong>Pay full amount in advance</strong><small>Pay the complete rental value now</small></div>
+            </label>
+            <label class="pay-option" onclick="selectPaymentFrequency('DAILY', this)">
+              <input type="radio" name="paymentFrequency" value="DAILY">
+              <span class="pay-icon">📅</span>
+              <div><strong>Pay daily rent</strong><small>Pay one day's rent now, then each day</small></div>
+            </label>
+          </div>
+          <p class="rental-plan-note" id="paymentFrequencyNote">Full contract amount will be collected now.</p>
+        </div>
+
         <!-- Payment Mode Selection -->
-        <div class="payment-tabs-mode">
+        <div class="payment-tabs-mode" id="paymentModeOptions">
           <label class="pay-option selected" onclick="selectPaymentMode('UPI', this)">
             <input type="radio" name="payMode" value="UPI" checked>
             <span class="pay-icon">📱</span>
@@ -774,15 +824,15 @@
             <input type="radio" name="payMode" value="CASH">
             <span class="pay-icon">💵</span>
             <div>
-              <strong>Pay Cash at Gate</strong>
-              <small>Supervisor records cash receipt</small>
+              <strong>Pay in Cash (Supervisor Approval)</strong>
+              <small>Pay at the mandi counter; supervisor verifies it</small>
             </div>
           </label>
         </div>
 
         <!-- UPI Interactive Screen -->
         <div id="upiPaymentBox" class="upi-box">
-          <p class="upi-instruct" data-i18n="upiScanHint">Scan this QR code using any UPI App to lock your stall:</p>
+          <p class="upi-instruct" id="upiPaymentInstruction">Scan this QR code using any UPI App to pay the full rental amount:</p>
           <div class="qr-render-box">
             <img src="assets/upi-qr.png" alt="UPI QR Code - szainnoor4@okicici" class="qr-demo-img">
             <span class="upi-id-tag">UPI ID: szainnoor4@okicici</span>
@@ -791,11 +841,11 @@
             <span data-i18n="payAndShareNotice">Do the payment here and share the screenshot on this number:</span>
             <a href="tel:8688523103" class="pay-share-number">8688523103</a>
           </div>
-          <div class="demo-tag" data-i18n="demoPaymentNotice">⚠️ SIMULATION MODE: Click button below to simulate
+          <div class="demo-tag" data-i18n="demoPaymentNotice"> Click button below to 
             verified UPI approval</div>
           <button class="btn btn-primary btn-full btn-large mt-3" onclick="confirmPaymentAndFinalize('UPI')"
             data-i18n="simulateUpiSuccess">
-            ✓ Simulate UPI Payment Success
+            Payment
           </button>
         </div>
 
@@ -803,12 +853,11 @@
         <div id="cashPaymentBox" class="cash-box hidden">
           <div class="info-alert">
             <span class="info-icon">ℹ️</span>
-            <p data-i18n="cashAlertText">Your stall will be held on provisional status. Please pay exact cash of ₹<span
-                id="cashAmountSpan">120</span> to the supervisor counter at Gate 1 before 5:00 AM.</p>
+            <p id="cashPaymentInstruction">Pay ₹<span id="cashAmountSpan">3600</span> at the supervisor counter. Your stall stays on hold until the supervisor verifies the cash.</p>
           </div>
           <button class="btn btn-secondary btn-full btn-large mt-3" onclick="confirmPaymentAndFinalize('CASH')"
             data-i18n="confirmCashReservation">
-            ✓ Reserve with Cash at Gate
+            Submit Cash Payment Request
           </button>
         </div>
       </div>
@@ -819,8 +868,8 @@
   <div id="modalSuccess" class="modal-overlay hidden">
     <div class="modal-card modal-success-card">
       <div class="success-icon-badge">🎉</div>
-      <h2 data-i18n="bookingSuccessTitle">Stall Reserved Successfully!</h2>
-      <p class="success-sub" data-i18n="bookingSuccessSub">Your space is secured at Mir Alam Mandi. No morning
+      <h2 id="successModalTitle" data-i18n="bookingSuccessTitle">Stall Reserved Successfully!</h2>
+      <p id="successModalSub" class="success-sub" data-i18n="bookingSuccessSub">Your space is secured at Mir Alam Mandi. No morning
         arguments.</p>
 
       <div class="receipt-card">
@@ -830,7 +879,7 @@
         </div>
         <div class="receipt-row">
           <span>Vendor Name:</span>
-          <strong id="successVendorName">zain</strong>
+          <strong id="successVendorName">K. Venkatesh</strong>
         </div>
         <div class="receipt-row">
           <span>Payment Status:</span>
@@ -922,7 +971,7 @@
         <div class="footer-brand">🧺 MandiMitra</div>
         <p data-i18n="footerTagline">Empowering local vegetable sellers and agricultural producers through dignified,
           transparent, advance stall reservations.</p>
-        
+       
       </div>
       <div class="footer-links-group">
         <h4>Quick Navigation</h4>
@@ -947,6 +996,7 @@
     </div>
   </footer>
 
+  <script src="js/backend-config.js"></script>
   <script src="js/app.js"></script>
 </body>
 

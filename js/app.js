@@ -435,34 +435,34 @@ const translations = {
 // -------------------------------------------------------------------------
 const SEED_STALLS = [
   // Shed A: Vegetables (Tomatoes, Onions, Potatoes, Carrots)
-  { id: "S-01", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Tomatoes & Onions" },
-  { id: "S-02", zone: "VEG", size: "8x8 ft", price: 120, status: "occupied", occupant: "Mohd. Shakeel", shelter: "Tin Shed Cover", category: "Potatoes & Garlic" },
-  { id: "S-03", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Green Veggies" },
-  { id: "S-04", zone: "VEG", size: "8x8 ft", price: 120, status: "reserved", occupant: "Syed Aslam", shelter: "Tin Shed Cover", category: "Carrots & Beans", reservedUntil: Date.now() + 180000 },
-  { id: "S-05", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Seasonal Veg" },
+  { id: "S-01", zone: "VEG", size: "8x8 ft", price: 150, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Tomatoes & Onions" },
+  { id: "S-02", zone: "VEG", size: "8x8 ft", price: 150, status: "occupied", occupant: "Mohd. Shakeel", shelter: "Tin Shed Cover", category: "Potatoes & Garlic" },
+  { id: "S-03", zone: "VEG", size: "8x8 ft", price: 150, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Green Veggies" },
+  { id: "S-04", zone: "VEG", size: "8x8 ft", price: 150, status: "reserved", occupant: "Syed Aslam", shelter: "Tin Shed Cover", category: "Carrots & Beans", reservedUntil: Date.now() + 180000 },
+  { id: "S-05", zone: "VEG", size: "8x8 ft", price: 150, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Seasonal Veg" },
   { id: "S-06", zone: "VEG", size: "10x10 ft", price: 150, status: "occupied", occupant: "R. Mallesh", shelter: "Heavy Canopy", category: "Wholesale Veggies" },
-  { id: "S-07", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Tomatoes" },
-  { id: "S-08", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Cabbage & Cauliflower" },
+  { id: "S-07", zone: "VEG", size: "8x8 ft", price: 150, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Tomatoes" },
+  { id: "S-08", zone: "VEG", size: "8x8 ft", price: 150, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Cabbage & Cauliflower" },
   { id: "S-09", zone: "VEG", size: "8x8 ft", price: 120, status: "occupied", occupant: "K. Narsimha", shelter: "Tin Shed Cover", category: "Drumsticks & Gourds" },
   { id: "S-10", zone: "VEG", size: "8x8 ft", price: 120, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Onions & Ginger" },
-  { id: "S-11", zone: "VEG", size: "10x10 ft", price: 150, status: "available", occupant: null, shelter: "Heavy Canopy", category: "Root Vegetables" },
+  { id: "S-11", zone: "VEG", size: "10x10 ft", price: 120, status: "available", occupant: null, shelter: "Heavy Canopy", category: "Root Vegetables" },
   { id: "S-12", zone: "VEG", size: "8x8 ft", price: 120, status: "occupied", occupant: "B. Yadagiri", shelter: "Tin Shed Cover", category: "Brinjals & Chillies" },
 
   // Shed B: Fruits
-  { id: "S-13", zone: "FRUIT", size: "10x10 ft", price: 160, status: "available", occupant: null, shelter: "Protected Warehouse Shade", category: "Mangoes & Bananas" },
-  { id: "S-14", zone: "FRUIT", size: "10x10 ft", price: 160, status: "occupied", occupant: "Mirza Baig", shelter: "Protected Warehouse Shade", category: "Papaya & Melons" },
-  { id: "S-15", zone: "FRUIT", size: "10x10 ft", price: 160, status: "available", occupant: null, shelter: "Protected Warehouse Shade", category: "Citrus & Apples" },
-  { id: "S-16", zone: "FRUIT", size: "10x10 ft", price: 160, status: "reserved", occupant: "P. Srinivas", shelter: "Protected Warehouse Shade", category: "Bananas Wholesale", reservedUntil: Date.now() + 240000 },
-  { id: "S-17", zone: "FRUIT", size: "8x8 ft", price: 140, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Guavas & Pomegranate" },
-  { id: "S-18", zone: "FRUIT", size: "8x8 ft", price: 140, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Grapes & Watermelon" },
+  { id: "S-13", zone: "FRUIT", size: "10x10 ft", price: 120, status: "available", occupant: null, shelter: "Protected Warehouse Shade", category: "Mangoes & Bananas" },
+  { id: "S-14", zone: "FRUIT", size: "10x10 ft", price: 120, status: "occupied", occupant: "Mirza Baig", shelter: "Protected Warehouse Shade", category: "Papaya & Melons" },
+  { id: "S-15", zone: "FRUIT", size: "10x10 ft", price: 120, status: "available", occupant: null, shelter: "Protected Warehouse Shade", category: "Citrus & Apples" },
+  { id: "S-16", zone: "FRUIT", size: "10x10 ft", price: 120, status: "reserved", occupant: "P. Srinivas", shelter: "Protected Warehouse Shade", category: "Bananas Wholesale", reservedUntil: Date.now() + 240000 },
+  { id: "S-17", zone: "FRUIT", size: "8x8 ft", price: 90, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Guavas & Pomegranate" },
+  { id: "S-18", zone: "FRUIT", size: "8x8 ft", price: 90, status: "available", occupant: null, shelter: "Tin Shed Cover", category: "Grapes & Watermelon" },
 
   // Shed C: Leafy Greens & Herbs
   { id: "S-19", zone: "LEAFY", size: "6x6 ft", price: 90, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Coriander & Mint" },
   { id: "S-20", zone: "LEAFY", size: "6x6 ft", price: 90, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Spinach (Palak) & Methi" },
   { id: "S-21", zone: "LEAFY", size: "6x6 ft", price: 90, status: "occupied", occupant: "S. Begum", shelter: "Misting Cooling Shed", category: "Curry Leaves & Herbs" },
   { id: "S-22", zone: "LEAFY", size: "6x6 ft", price: 90, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Sorrel (Gongura) & Greens" },
-  { id: "S-23", zone: "LEAFY", size: "8x8 ft", price: 110, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Direct Farmer Greens" },
-  { id: "S-24", zone: "LEAFY", size: "8x8 ft", price: 110, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Fresh Cut Herbs" }
+  { id: "S-23", zone: "LEAFY", size: "8x8 ft", price: 90, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Direct Farmer Greens" },
+  { id: "S-24", zone: "LEAFY", size: "8x8 ft", price: 90, status: "available", occupant: null, shelter: "Misting Cooling Shed", category: "Fresh Cut Herbs" }
 ];
 
 const SEED_VENDORS = [
@@ -488,6 +488,9 @@ let appState = {
   stalls: [],
   vendors: [],
   bookings: [],
+  rentals: [],
+  selectedRentalPlan: 1,
+  pendingRental: null,
   activeFilter: "ALL",
   selectedStall: null,
   holdTimerInterval: null,
@@ -499,6 +502,7 @@ let appState = {
 // -------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
   loadStateFromStorage();
+  syncActiveRentalStalls();
   initLiveClock();
   setupEventListeners();
   renderApp();
@@ -518,23 +522,36 @@ function loadStateFromStorage() {
   updateVoiceButtonUI();
 
   const storedStalls = localStorage.getItem("mandimitra_stalls");
-  appState.stalls = storedStalls ? JSON.parse(storedStalls) : SEED_STALLS;
+  // Official MandiMitra pricing: S-01–S-08 ₹150, S-09–S-16 ₹120, S-17–S-24 ₹90.
+  // Apply these rates to existing browser data too, without changing stall status or occupants.
+  const officialShedRates = Object.fromEntries(SEED_STALLS.map(stall => [stall.id, stall.price]));
+  appState.stalls = storedStalls
+    ? JSON.parse(storedStalls).map(stall => ({
+        ...stall,
+        ...(officialShedRates[stall.id] !== undefined ? { price: officialShedRates[stall.id] } : {})
+      }))
+    : SEED_STALLS;
 
   const storedVendors = localStorage.getItem("mandimitra_vendors");
   appState.vendors = storedVendors ? JSON.parse(storedVendors) : SEED_VENDORS;
 
   const storedBookings = localStorage.getItem("mandimitra_bookings");
   appState.bookings = storedBookings ? JSON.parse(storedBookings) : SEED_BOOKINGS;
+  const storedRentals = localStorage.getItem("mandimitra_rentals");
+  appState.rentals = storedRentals ? JSON.parse(storedRentals) : [];
 
   const storedUser = localStorage.getItem("mandimitra_user");
   if (storedUser) {
-    appState.currentUser = JSON.parse(storedUser);
+    try {
+      const parsedUser = JSON.parse(storedUser);
+      appState.currentUser = parsedUser && ["vendor", "admin"].includes(parsedUser.role) ? parsedUser : null;
+    } catch (error) {
+      appState.currentUser = null;
+      localStorage.removeItem("mandimitra_user");
+    }
   } else {
-    // Default logged in demo vendor for immediate hands-on convenience
-    appState.currentUser = {
-      role: "vendor",
-      ...appState.vendors[0]
-    };
+    // New visitors start signed out. They can register or use the demo credentials.
+    appState.currentUser = null;
   }
 
   saveStateToStorage();
@@ -546,6 +563,7 @@ function saveStateToStorage() {
   localStorage.setItem("mandimitra_stalls", JSON.stringify(appState.stalls));
   localStorage.setItem("mandimitra_vendors", JSON.stringify(appState.vendors));
   localStorage.setItem("mandimitra_bookings", JSON.stringify(appState.bookings));
+  localStorage.setItem("mandimitra_rentals", JSON.stringify(appState.rentals));
   if (appState.currentUser) {
     localStorage.setItem("mandimitra_user", JSON.stringify(appState.currentUser));
   } else {
@@ -757,6 +775,7 @@ function renderStallDetailSidebar(stall) {
   document.getElementById("detailStallShelter").innerText = stall.shelter;
   document.getElementById("detailStallCategory").innerText = stall.category;
   document.getElementById("detailStallPrice").innerText = `₹${stall.price} / day`;
+  updateRentalEstimate();
 
   const timerBox = document.getElementById("reservationTimerBox");
   if (stall.status === "reserved" && stall.reservedUntil) {
@@ -818,6 +837,91 @@ function cleanExpiredHolds() {
 // -------------------------------------------------------------------------
 // 8. BOOKING & PAYMENT WORKFLOW
 // -------------------------------------------------------------------------
+const RENTAL_PLANS = {
+  1: { months: 1, days: 30, rate: 120, label: "1 Month" },
+  6: { months: 6, days: 180, rate: 110, label: "6 Months" },
+  12: { months: 12, days: 365, rate: 100, label: "12 Months" }
+};
+
+function getSelectedRentalPlan() {
+  const select = document.getElementById("rentalPlanSelect");
+  const selected = select ? select.value : appState.selectedRentalPlan;
+  const plan = RENTAL_PLANS[selected] || RENTAL_PLANS[1];
+  appState.selectedRentalPlan = selected;
+  return plan;
+}
+
+function rentalAmounts(stall, plan) {
+  const baseRate = Number(stall?.price ?? 120);
+  // Rental duration and payment frequency are separate choices.
+  const dailyRate = Math.round(Number(plan.rate) * (baseRate / 120));
+  const contractTotal = dailyRate * plan.days;
+  return { dailyRate, contractTotal, firstPayment: contractTotal, dueNow: contractTotal };
+}
+
+function updateRentalEstimate() {
+  const plan = getSelectedRentalPlan();
+  const stall = appState.selectedStall;
+  const amounts = rentalAmounts(stall, plan);
+  const set = (id, value) => { const el = document.getElementById(id); if (el) el.innerText = value; };
+
+  // Keep the dropdown price in sync with the currently selected stall.
+  const select = document.getElementById("rentalPlanSelect");
+  if (select) {
+    Object.entries(RENTAL_PLANS).forEach(([key, tier]) => {
+      const option = select.querySelector(`option[value="${key}"]`);
+      if (!option) return;
+      const tierAmounts = rentalAmounts(stall, tier);
+      const saving = key === "1" ? "" : key === "6" ? " (Save more)" : " (Best value)";
+      option.textContent = `${tier.label} · ₹${tierAmounts.dailyRate}/day${saving}`;
+    });
+  }
+
+  set("rentalDailyRate", `₹${amounts.dailyRate}`);
+  set("rentalContractTotal", `₹${amounts.contractTotal.toLocaleString("en-IN")}`);
+  set("rentalFirstPayment", `₹${amounts.firstPayment.toLocaleString("en-IN")}`);
+  set("rentalPayNowLabel", "Full amount if paid in advance");
+}
+
+function addMonths(date, months) {
+  const result = new Date(date);
+  const day = result.getDate();
+  result.setDate(1);
+  result.setMonth(result.getMonth() + months);
+  const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+  result.setDate(Math.min(day, lastDay));
+  return result;
+}
+
+function syncActiveRentalStalls() {
+  const now = new Date();
+  const expired = appState.rentals.filter(r => new Date(`${r.endDate}T23:59:59`) < now && r.status !== "PENDING_CASH");
+  expired.forEach(r => {
+    const stall = appState.stalls.find(s => s.id === r.stallId);
+    if (stall && stall.rentalRef === r.ref) {
+      stall.status = "available";
+      stall.occupant = null;
+      delete stall.rentalRef;
+    }
+    r.status = "EXPIRED";
+  });
+  appState.rentals.forEach(r => {
+    const stall = appState.stalls.find(s => s.id === r.stallId);
+    if (!stall) return;
+    if (r.status === "ACTIVE") {
+      stall.status = "occupied";
+      stall.occupant = r.vendorName;
+      stall.rentalRef = r.ref;
+    } else if (r.status === "PENDING_CASH") {
+      // Cash requests hold the stall, but do not occupy/confirm it until a supervisor verifies payment.
+      stall.status = "reserved";
+      stall.occupant = null;
+      stall.rentalRef = r.ref;
+    }
+  });
+  saveStateToStorage();
+}
+
 function initiateStallBooking() {
   if (!appState.currentUser || appState.currentUser.role !== 'vendor') {
     showToast("Please log in as a vendor to complete your booking.");
@@ -827,6 +931,22 @@ function initiateStallBooking() {
 
   if (!appState.selectedStall) {
     showToast("Please tap on an available stall first.", true);
+    return;
+  }
+
+  const existingBooking = appState.bookings.find(b =>
+    b.vendorPhone === appState.currentUser.phone &&
+    ["CONFIRMED", "PENDING_CASH"].includes(b.status) &&
+    b.date === new Date().toISOString().split("T")[0]
+  );
+  if (existingBooking) {
+    showToast(`You already have an active booking (${existingBooking.ref}). Cancel it before booking another stall.`, true);
+    return;
+  }
+
+  const activeRental = appState.rentals.find(r => r.vendorPhone === appState.currentUser.phone && ["ACTIVE", "PENDING_CASH"].includes(r.status));
+  if (activeRental) {
+    showToast(`You already have an active allocation (${activeRental.ref}) for ${activeRental.stallId}.`, true);
     return;
   }
 
@@ -842,9 +962,22 @@ function initiateStallBooking() {
   }
 
   // Open Payment Modal
+  const plan = getSelectedRentalPlan();
+  const amounts = rentalAmounts(stall, plan);
+  const start = new Date();
+  const end = plan.months === 0 ? new Date(start) : addMonths(start, plan.months);
+  appState.pendingRental = { plan, amounts, paymentFrequency: "FULL", startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10) };
   document.getElementById("payStallId").innerText = stall.id;
-  document.getElementById("payAmount").innerText = `₹${stall.price}`;
-  document.getElementById("cashAmountSpan").innerText = stall.price;
+  document.getElementById("payRentalPlan").innerText = plan.label;
+  document.getElementById("payRentalDates").innerText = `${plan.days} ${plan.days === 1 ? "day" : "days"} · ${appState.pendingRental.startDate} to ${appState.pendingRental.endDate}`;
+  document.getElementById("payDailyRate").innerText = `₹${amounts.dailyRate}/day`;
+  document.getElementById("payContractTotal").innerText = `₹${amounts.contractTotal.toLocaleString("en-IN")}`;
+  document.getElementById("payAmount").innerText = `₹${amounts.contractTotal.toLocaleString("en-IN")}`;
+  const payNowLabel = document.getElementById("payNowLabel");
+  if (payNowLabel) payNowLabel.innerText = "Pay now (full amount):";
+  document.querySelectorAll('input[name="paymentFrequency"]').forEach(input => { input.checked = input.value === "FULL"; });
+  document.querySelectorAll('.payment-frequency-panel .pay-option').forEach((option, index) => option.classList.toggle("selected", index === 0));
+  selectPaymentFrequency("FULL");
   selectPaymentMode("UPI");
   openModal("modalPayment");
 
@@ -853,9 +986,44 @@ function initiateStallBooking() {
   }
 }
 
+function selectPaymentFrequency(frequency, element) {
+  const pending = appState.pendingRental;
+  if (!pending) return;
+  pending.paymentFrequency = frequency === "DAILY" ? "DAILY" : "FULL";
+  pending.amounts.dueNow = pending.paymentFrequency === "DAILY"
+    ? pending.amounts.dailyRate
+    : pending.amounts.contractTotal;
+
+  document.querySelectorAll('.payment-frequency-panel .pay-option').forEach(option => option.classList.remove("selected"));
+  if (element) element.classList.add("selected");
+  else {
+    const radio = document.querySelector(`input[name="paymentFrequency"][value="${pending.paymentFrequency}"]`);
+    if (radio && radio.closest(".pay-option")) radio.closest(".pay-option").classList.add("selected");
+  }
+  document.querySelectorAll('input[name="paymentFrequency"]').forEach(input => { input.checked = input.value === pending.paymentFrequency; });
+
+  const daily = pending.paymentFrequency === "DAILY";
+  const amountText = `₹${pending.amounts.dueNow.toLocaleString("en-IN")}`;
+  const label = document.getElementById("payNowLabel");
+  if (label) label.innerText = daily ? "Pay now (1 day's rent):" : "Pay now (full amount):";
+  document.getElementById("payAmount").innerText = amountText;
+  const note = document.getElementById("paymentFrequencyNote");
+  if (note) note.innerText = daily
+    ? `Pay ₹${pending.amounts.dailyRate.toLocaleString("en-IN")} now and pay the same daily rent each day during the ${pending.plan.label.toLowerCase()} agreement. Daily collection is manual in this project demo.`
+    : `Pay the complete contract value of ₹${pending.amounts.contractTotal.toLocaleString("en-IN")} now. No further rent payment is due for this agreement period.`;
+  const upiInstruction = document.getElementById("upiPaymentInstruction");
+  if (upiInstruction) upiInstruction.innerText = daily
+    ? "Scan this QR code to pay one day's rent. Further daily rent must be paid each day."
+    : "Scan this QR code to pay the full rental amount in advance.";
+  const cashInstruction = document.getElementById("cashPaymentInstruction");
+  if (cashInstruction) cashInstruction.innerText = daily
+    ? `Pay ₹${pending.amounts.dueNow.toLocaleString("en-IN")} for one day's rent at the supervisor counter. Further daily rent must be paid each day. Your stall stays on hold until the supervisor verifies this payment.`
+    : `Pay ₹${pending.amounts.dueNow.toLocaleString("en-IN")} as the full rental amount at the supervisor counter. Your stall stays on hold until the supervisor verifies this payment.`;
+}
+
 function selectPaymentMode(mode, element) {
   appState.pendingPaymentMethod = mode;
-  document.querySelectorAll(".pay-option").forEach(opt => opt.classList.remove("selected"));
+  document.querySelectorAll("#paymentModeOptions .pay-option").forEach(opt => opt.classList.remove("selected"));
   if (element) {
     element.classList.add("selected");
   } else {
@@ -876,55 +1044,63 @@ function selectPaymentMode(mode, element) {
 }
 
 function confirmPaymentAndFinalize(mode) {
-  const stall = appState.stalls.find(s => s.id === appState.selectedStall.id);
-  if (!stall) return;
+  const stall = appState.stalls.find(s => s.id === appState.selectedStall?.id);
+  const pending = appState.pendingRental;
+  if (!stall || !pending) return;
+  if (stall.status !== "reserved" || !stall.isCurrentUserHold) {
+    showToast("This stall is no longer held for you. Please choose another available stall.", true);
+    closeModal("modalPayment");
+    clearSelectedStall();
+    renderStallsGrid();
+    return;
+  }
 
-  const bookingRef = `MM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-  const isCash = mode === 'CASH';
-
-  // Update stall record
-  stall.status = isCash ? "reserved" : "occupied";
-  stall.occupant = appState.currentUser.name;
-  delete stall.reservedUntil;
-  delete stall.isCurrentUserHold;
-
-  // Add booking record
-  const newBooking = {
-    ref: bookingRef,
+  const rentalRef = `MM-R-${Date.now().toString().slice(-8)}`;
+  const isCash = mode === "CASH";
+  const rental = {
+    ref: rentalRef,
     stallId: stall.id,
     vendorName: appState.currentUser.name,
     vendorPhone: appState.currentUser.phone,
-    amount: stall.price,
-    mode: mode,
-    status: isCash ? "PENDING_CASH" : "CONFIRMED",
-    date: new Date().toISOString().split("T")[0]
+    planMonths: pending.plan.months,
+    planDays: pending.plan.days,
+    planLabel: pending.plan.label,
+    dailyRate: pending.amounts.dailyRate,
+    contractTotal: pending.amounts.contractTotal,
+    monthlyDue: pending.amounts.dueNow,
+    amountPaidInitially: pending.amounts.dueNow,
+    paymentFrequency: pending.paymentFrequency || "FULL",
+    startDate: pending.startDate,
+    endDate: pending.endDate,
+    mode,
+    status: isCash ? "PENDING_CASH" : "ACTIVE",
+    createdAt: new Date().toISOString()
   };
-
-  appState.bookings.unshift(newBooking);
-
-  // Increment vendor stats
-  const vendorRecord = appState.vendors.find(v => v.phone === appState.currentUser.phone);
-  if (vendorRecord) {
-    vendorRecord.bookingsCount = (vendorRecord.bookingsCount || 0) + 1;
-  }
-
+  appState.rentals.unshift(rental);
+  // A cash selection is only a request. Keep the stall on hold until the supervisor confirms receipt.
+  stall.status = isCash ? "reserved" : "occupied";
+  stall.occupant = isCash ? null : appState.currentUser.name;
+  stall.rentalRef = rentalRef;
+  delete stall.reservedUntil;
+  delete stall.isCurrentUserHold;
   saveStateToStorage();
   closeModal("modalPayment");
 
-  // Show Booking Success Modal
   document.getElementById("successStallId").innerText = stall.id;
   document.getElementById("successVendorName").innerText = appState.currentUser.name;
   const successBadge = document.getElementById("successPayStatus");
-  successBadge.innerText = isCash ? "PROVISIONAL (CASH AT GATE)" : "PAID (UPI)";
+  successBadge.innerText = isCash ? "PAYMENT PENDING SUPERVISOR APPROVAL" : (pending.paymentFrequency === "DAILY" ? "FIRST DAY PAID (DEMO)" : "FULL RENT PAID (DEMO)");
   successBadge.className = isCash ? "chip chip-live" : "chip chip-verified";
-  document.getElementById("successBookingRef").innerText = bookingRef;
-
+  document.getElementById("successBookingRef").innerText = rentalRef;
+  document.getElementById("successModalTitle").innerText = isCash ? "Cash Payment Request Submitted" : "Stall Rental Request Created!";
+  document.getElementById("successModalSub").innerText = isCash
+    ? "Your stall is on hold. Visit the mandi supervisor counter and pay in cash. The allocation is confirmed only after the supervisor verifies your payment."
+    : "Your selected stall and rental period are recorded in this project demo.";
   openModal("modalSuccess");
+  appState.pendingRental = null;
   clearSelectedStall();
-
-  if (appState.voiceEnabled) {
-    speakText(appState.lang === 'te' ? "స్టాల్ విజయవంతంగా బుక్ చేయబడింది!" : "Stall reserved successfully!");
-  }
+  updateHeroMetrics();
+  if (appState.voiceEnabled) speakText("Stall rental request created successfully!");
 }
 
 // -------------------------------------------------------------------------
@@ -963,6 +1139,28 @@ function renderVendorDashboard() {
   } else {
     passContainer.classList.add("hidden");
     noPassContainer.classList.remove("hidden");
+  }
+
+  // Render the vendor's long-term stall allocation.
+  const rental = appState.rentals.find(r => r.vendorPhone === u.phone && ["ACTIVE", "PENDING_CASH"].includes(r.status));
+  const rentalContent = document.getElementById("myRentalContent");
+  const rentalBadge = document.getElementById("rentalStatusBadge");
+  if (rental) {
+    rentalBadge.innerText = rental.status === "ACTIVE" ? "ACTIVE ALLOCATION" : "AWAITING CASH VERIFICATION";
+    rentalContent.innerHTML = `
+      <div class="my-rental-grid">
+        <div><span>Assigned stall</span><strong>${rental.stallId}</strong></div>
+        <div><span>Rental plan</span><strong>${rental.planLabel}</strong></div>
+        <div><span>Daily rent</span><strong>₹${rental.dailyRate}</strong></div>
+        <div><span>Contract value</span><strong>₹${rental.contractTotal.toLocaleString("en-IN")}</strong></div>
+        <div><span>${rental.paymentFrequency === "DAILY" ? "Daily rent (paid each day)" : "Paid in advance"}</span><strong>₹${Number(rental.monthlyDue || 0).toLocaleString("en-IN")}</strong></div>
+        <div><span>Valid until</span><strong>${rental.endDate}</strong></div>
+      </div>
+      <div class="rental-reference">Agreement reference: <strong>${rental.ref}</strong> · Payment: ${rental.mode} · Frequency: ${rental.paymentFrequency === "DAILY" ? "Daily" : "Full advance"}</div>
+      <p class="rental-plan-note">Demo allocation only. In a real mandi, the supervisor must approve the agreement, collect rent and enforce renewal/cancellation rules.</p>`;
+  } else {
+    rentalBadge.innerText = "NO ACTIVE RENTAL";
+    rentalContent.innerText = "You do not have an active stall rental yet. Choose a 1-month, 6-month, or 12-month agreement, then select full advance or daily rent payment.";
   }
 
   // Render Table History
@@ -1041,9 +1239,20 @@ function renderAdminDashboard() {
       else cashRev += b.amount;
     }
   });
+  // Count the first-month payment for rental agreements only after supervisor verification.
+  const todayKey = new Date().toISOString().slice(0, 10);
+  appState.rentals.forEach(r => {
+    const createdDay = r.verifiedAt ? r.verifiedAt.slice(0, 10) : (r.createdAt || "").slice(0, 10);
+    if (r.status === "ACTIVE" && createdDay === todayKey) {
+      const paidAmount = Number(r.monthlyDue || 0);
+      totalRev += paidAmount;
+      if ((r.mode || "").startsWith("CASH")) cashRev += paidAmount;
+      else upiRev += paidAmount;
+    }
+  });
 
-  document.getElementById("metricTotalRevenue").innerText = `₹${totalRev.toLocaleString()}`;
-  document.getElementById("metricPaymentSplit").innerText = `UPI: ₹${upiRev} | Cash: ₹${cashRev}`;
+  document.getElementById("metricTotalRevenue").innerText = `₹${totalRev.toLocaleString("en-IN")}`;
+  document.getElementById("metricPaymentSplit").innerText = `UPI: ₹${upiRev.toLocaleString("en-IN")} | Cash: ₹${cashRev.toLocaleString("en-IN")}`;
 
   // Render Tabs
   renderAdminStallsTable();
@@ -1105,8 +1314,25 @@ function renderAdminReservationsTable() {
       <td><strong>${b.mode}</strong></td>
       <td><span class="chip ${b.status === 'CONFIRMED' ? 'chip-verified' : 'chip-live'}">${b.status}</span></td>
       <td>
-        ${b.status === 'PENDING_CASH' ? `<button class="btn-sm btn-primary" onclick="adminQuickConfirmCash('${b.ref}')">Accept Cash</button>` : '✓ Verified'}
+        ${b.status === 'PENDING_CASH' ? `<button class="btn-sm btn-primary" onclick="adminQuickConfirmCash('${b.ref}')">Confirm Cash</button>` : '✓ Verified'}
       </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Long-term rental cash requests also appear in the supervisor's existing reservations table.
+  appState.rentals.forEach(r => {
+    const tr = document.createElement("tr");
+    const pending = r.status === "PENDING_CASH";
+    tr.innerHTML = `
+      <td><code>${r.ref}</code></td>
+      <td>${r.vendorName}</td>
+      <td>${r.vendorPhone}</td>
+      <td><span class="badge-accent">${r.stallId}</span></td>
+      <td>₹${Number(r.monthlyDue || 0).toLocaleString("en-IN")} (${r.paymentFrequency === "DAILY" ? "daily" : "full advance"})</td>
+      <td><strong>${pending ? "CASH - PENDING" : (r.mode || "UPI")}</strong></td>
+      <td><span class="chip ${pending ? 'chip-live' : 'chip-verified'}">${pending ? "PENDING CASH" : r.status}</span></td>
+      <td>${pending ? `<button class="btn-sm btn-primary" onclick="adminQuickConfirmRentalCash('${r.ref}')">Confirm Cash</button>` : '✓ Verified'}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -1180,15 +1406,22 @@ function openCashPaymentModal() {
   selectEl.innerHTML = "";
 
   const pendingBookings = appState.bookings.filter(b => b.status === "PENDING_CASH");
-  if (pendingBookings.length === 0) {
+  const pendingRentals = appState.rentals.filter(r => r.status === "PENDING_CASH");
+  if (pendingBookings.length === 0 && pendingRentals.length === 0) {
     showToast("No pending cash reservations found.");
     return;
   }
 
   pendingBookings.forEach(b => {
     const opt = document.createElement("option");
-    opt.value = b.ref;
+    opt.value = `booking:${b.ref}`;
     opt.innerText = `${b.ref} | ${b.vendorName} (Stall ${b.stallId} - ₹${b.amount})`;
+    selectEl.appendChild(opt);
+  });
+  pendingRentals.forEach(r => {
+    const opt = document.createElement("option");
+    opt.value = `rental:${r.ref}`;
+    opt.innerText = `${r.ref} | ${r.vendorName} (Stall ${r.stallId} - ₹${r.monthlyDue} ${r.paymentFrequency === "DAILY" ? "daily rent" : "full advance"})`;
     selectEl.appendChild(opt);
   });
 
@@ -1197,8 +1430,9 @@ function openCashPaymentModal() {
 
 function handleAdminCashReceipt(e) {
   e.preventDefault();
-  const ref = document.getElementById("adminPendingResSelect").value;
-  adminQuickConfirmCash(ref);
+  const selected = document.getElementById("adminPendingResSelect").value;
+  if (selected.startsWith("rental:")) adminQuickConfirmRentalCash(selected.slice(7));
+  else adminQuickConfirmCash(selected.replace(/^booking:/, ""));
   closeModal("modalAdminCash");
 }
 
@@ -1216,6 +1450,30 @@ function adminQuickConfirmCash(ref) {
     renderStallsGrid();
     showToast(`Cash payment verified for ${ref}. Entry receipt issued.`);
   }
+}
+
+function adminQuickConfirmRentalCash(ref) {
+  const rental = appState.rentals.find(r => r.ref === ref && r.status === "PENDING_CASH");
+  if (!rental) {
+    showToast("This cash request is no longer pending.", true);
+    return;
+  }
+  if (!confirm(`Confirm that ₹${Number(rental.monthlyDue || 0).toLocaleString("en-IN")} cash (${rental.paymentFrequency === "DAILY" ? "one day's rent" : "full advance"}) was received from ${rental.vendorName} for ${rental.stallId}?`)) return;
+
+  rental.status = "ACTIVE";
+  rental.mode = "CASH (VERIFIED)";
+  rental.verifiedAt = new Date().toISOString();
+  rental.verifiedBy = appState.currentUser?.name || "Supervisor";
+  const stall = appState.stalls.find(s => s.id === rental.stallId);
+  if (stall) {
+    stall.status = "occupied";
+    stall.occupant = rental.vendorName;
+    stall.rentalRef = rental.ref;
+  }
+  saveStateToStorage();
+  renderAdminDashboard();
+  renderStallsGrid();
+  showToast(`Cash payment verified for ${ref}. Stall allocation confirmed.`);
 }
 
 // -------------------------------------------------------------------------
@@ -1249,7 +1507,7 @@ function switchLoginRole(role) {
 function handleVendorLogin(e) {
   e.preventDefault();
   const phone = document.getElementById("loginMobile").value.trim();
-  if (phone.length !== 10) {
+  if (!/^\d{10}$/.test(phone)) {
     showToast("Please enter a valid 10-digit mobile number.", true);
     return;
   }
@@ -1259,11 +1517,20 @@ function handleVendorLogin(e) {
 }
 
 function verifyOtpAndLogin() {
-  const phone = document.getElementById("loginMobile").value.trim() || "9876543210";
+  const phone = document.getElementById("loginMobile").value.trim();
+  const otp = Array.from(document.querySelectorAll(".otp-digit")).map(input => input.value.trim()).join("");
+  if (!/^\d{10}$/.test(phone)) {
+    showToast("Enter a valid 10-digit mobile number first.", true);
+    return;
+  }
+  if (otp !== "1234") {
+    showToast("Incorrect demo OTP. Use 1234.", true);
+    return;
+  }
   let vendor = appState.vendors.find(v => v.phone === phone);
   if (!vendor) {
     vendor = {
-      id: `V-${Math.floor(100 + Math.random() * 900)}`,
+      id: `V-${Date.now().toString().slice(-8)}` ,
       name: `Vendor (${phone.substring(6)})`,
       phone: phone,
       category: "Vegetables",
@@ -1284,8 +1551,9 @@ function verifyOtpAndLogin() {
 
 function handleAdminLogin(e) {
   e.preventDefault();
+  const username = document.getElementById("adminUser").value.trim();
   const pass = document.getElementById("adminPass").value;
-  if (pass === "mandi123" || pass === "admin") {
+  if (username === "admin" && pass === "mandi123") {
     appState.currentUser = { role: "admin", name: "Mandi Supervisor (Officer 04)" };
     saveStateToStorage();
     closeModal("modalLogin");
@@ -1293,7 +1561,7 @@ function handleAdminLogin(e) {
     showToast("Supervisor Portal Authenticated.");
     navigateTo('admin-dashboard');
   } else {
-    showToast("Invalid Admin Password. Use 'mandi123'", true);
+    showToast("Invalid supervisor credentials. Check the demo login details.", true);
   }
 }
 
@@ -1304,13 +1572,17 @@ function handleVendorRegistration(e) {
   const cat = document.getElementById("regCategory").value;
   const mandi = document.getElementById("regMandi").value;
 
-  if (phone.length !== 10) {
-    showToast("Please enter a valid 10-digit mobile number.", true);
+  if (!name || !/^\d{10}$/.test(phone)) {
+    showToast("Enter your name and a valid 10-digit mobile number.", true);
+    return;
+  }
+  if (appState.vendors.some(v => v.phone === phone)) {
+    showToast("This mobile number is already registered. Please log in.", true);
     return;
   }
 
   const newVendor = {
-    id: `V-${Math.floor(100 + Math.random() * 900)}`,
+    id: `V-${Date.now().toString().slice(-8)}` ,
     name: name,
     phone: phone,
     category: cat,
